@@ -2,7 +2,7 @@
 
 ## Overview
 
-Slide is powered by a simple JavaScript API that the author can access in the `Slide.into` method callback function. Custom properties and methods that are defined in `Slide.into` are protected from outer context interference.
+Slide is powered by a simple JavaScript interface and API that the author can access in the `Slide.into` method callback function. Custom properties and methods that are defined in `Slide.into` are protected from outer context interference.
 
 If you've already followed the **Setup** tutorial and have a working Slide on your webpage, please continue reading below to learn more about how the JavaScript works.
 
