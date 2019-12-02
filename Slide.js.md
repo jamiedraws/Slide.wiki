@@ -4,7 +4,7 @@
 
 Slide is powered by a simple JavaScript interface and API that the author can access in the `Slide.into` method callback function. Custom properties and methods that are defined in `Slide.into` are protected from outer context interference.
 
-If you've already followed the **Setup** tutorial and have a working Slide on your webpage, please continue reading below to learn more about how the JavaScript works.
+If you've already followed the [**Setup tutorial**](https://github.com/jamiedraws/Slide/wiki/Getting-Started "Follow the setup tutorial to set up a Slide carousel") and have a working Slide on your webpage, please continue reading below to learn more about how the JavaScript works.
 
 ## Interfaces
 
@@ -138,7 +138,8 @@ The following methods below are accessible on Slide's prototype. Each method is 
     getError: function (code) {...},
     hasError: function (code) {...},
     config: function (object) {...},
-    validateNodeElement: function (element) {...}
+    validateNodeElement: function (element) {...},
+    toArray: function (NodeList || HTMLCollection) {...}
 }
 */
 ```
@@ -155,6 +156,7 @@ The following methods below are accessible on Slide's prototype. Each method is 
 | `hasError`            | This allows an author to check if an error message is available in Slide's error object by passing in the error `code` as a parameter.                                                                                                                                                                                                                                                                                                                                        | `this.hasError(code);`                |
 | `config`              | This allows an author to define `object` properties or methods and pass them into Slide's API in the top-level context. This method is available in both the `Slide.into` callback function and in the `Slide.proto` interface.                                                                                                                                                                                                                                               | `this.config({});`                    |
 | `validateNodeElement` | This allows an author to tell Slide to throw the program if the passed `element` does not meet error codes `ERR-E`, `ERR-P` and `ERR-N`. If the passed `element` is not caught by either of the error codes, it will return a `true` boolean value.                                                                                                                                                                                                                           | `this.validateNodeElement(element);`  |
+| `toArray`             | This allows an author to convert either a `NodeList` or an `HTMLCollection` type into an `Array` type. Having an array will allow the author to iterate the array using the `forEach` array method.                                                                                                                                                                                                                                                                           | `this.toArray(this.children);`        |
 
 # API Errors
 
@@ -162,15 +164,15 @@ Slide enforces protection against damaging the integrity of the program by throw
 
 Let's take a look below at the list of error codes, their log and their description.
 
-| Code    | Log                                                     | Description                                                                                                                                                                                                                           |
-| ------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ERR-E` | `The passed 'parent' must be an element.`               | Slide will throw this error when an author attempts to set the value of `parent` with a data type that is not an `node element`. Slide will conduct a `typeof object` condition against `parent` where it expects `true`.             |
-| `ERR-P` | `The passed 'parent' could not be found.`               | Slide will throw this error when an author attempts to set the value of `parent` with a `node element` that does not exist in the document. Slide will conduct an equality `null` condition against `parent` where it expects `true`. |
-| `ERR-N` | `The passed 'parent' is not an element.`                | Slide will throw this error when an author attempts to set the value of `parent` with a `node type` that is not an `element`. Slide will conduct an inequality `node type of 1` condition against `parent` where it expects `true`.   |
-| `ERR-X` | `The passed 'index' is not a number.`                   | Slide will throw this error when an author attempts to invoke the `goto` method and either ignore the parameter or include a parameter that is not a `number`.                                                                        |
-| `ERR-M` | `The passed error 'code' or 'message' is not a string.` | Slide will throw this error if the author attempts to set an error either without a `code` and `message` or if the `code` and `message` is not a `string` type.                                                                       |
-| `ERR-C` | `The passed error 'code' is not a string.`              | Slide will throw this error if the author attempts to throw an error either without a `code` or if the `code` is not a `string` type.                                                                                                 |
-| `?`     | `The passed error 'code' could not be found.`           | Slide will throw this error if the author attempts to invoke the `getError` method either without passing a `code` parameter or if the `code` parameter is not included in Slide's error object.                                      |
+| Code    | Log                                                     | Description                                                                                                                                                                                                                             |
+| ------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ERR-E` | `The passed 'element' must be an element.`              | Slide will throw this error when an author attempts to set the value of `element` with a data type that is not an `node element`. Slide will conduct a `typeof object` condition against `element` where it expects `true`.             |
+| `ERR-P` | `The passed 'element' could not be found.`              | Slide will throw this error when an author attempts to set the value of `element` with a `node element` that does not exist in the document. Slide will conduct an equality `null` condition against `element` where it expects `true`. |
+| `ERR-N` | `The passed 'element' is not an element.`               | Slide will throw this error when an author attempts to set the value of `element` with a `node type` that is not an `element`. Slide will conduct an inequality `node type of 1` condition against `element` where it expects `true`.   |
+| `ERR-X` | `The passed 'index' is not a number.`                   | Slide will throw this error when an author attempts to invoke the `goto` method and either ignore the parameter or include a parameter that is not a `number`.                                                                          |
+| `ERR-M` | `The passed error 'code' or 'message' is not a string.` | Slide will throw this error if the author attempts to set an error either without a `code` and `message` or if the `code` and `message` is not a `string` type.                                                                         |
+| `ERR-C` | `The passed error 'code' is not a string.`              | Slide will throw this error if the author attempts to throw an error either without a `code` or if the `code` is not a `string` type.                                                                                                   |
+| `?`     | `The passed error 'code' could not be found.`           | Slide will throw this error if the author attempts to invoke the `getError` method either without passing a `code` parameter or if the `code` parameter is not included in Slide's error object.                                        |
 
 Each error that is thrown is exposed to the browser's console as an `object` containing the `code`, `error` and `help` properties.
 
